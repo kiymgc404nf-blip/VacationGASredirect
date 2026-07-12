@@ -5,14 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>休暇管理システム</title>
   
-  <!-- ここに同じリポジトリにアップロードする画像ファイル名を指定します -->
   <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
   <link rel="icon" type="image/png" href="favicon.png">
   
-  <!-- 【重要】以下のURLを、あなたのGASのWebアプリURLに書き換えてください -->
-  <meta http-equiv="refresh" content="0;URL='https://script.google.com/macros/s/AKfycbytsiUQhfeElwPLPnwiDnh3mwrwQMFZPfsvZfFT1HxDnvSrwU0E78Zq9OpEA4bVkqn8/exec'">
+  <!-- ※強制移動させるmetaタグは削除しました -->
 </head>
-<body>
-  <p>アプリに移動しています...</p>
+<body style="text-align: center; padding-top: 50px; font-family: sans-serif; color: #333;">
+  
+  <!-- 通常のブラウザで開いた時に表示される案内画面 -->
+  <div id="instruction">
+    <h2>📱 アプリの追加方法</h2>
+    <p>下のメニューから<br><strong>「ホーム画面に追加」</strong>をしてください。</p>
+    <p style="font-size: 13px; color: #666; margin-top: 20px;">
+      ※ホーム画面のアイコンから開くと、<br>自動的にアプリが起動します。
+    </p>
+    
+    <br><br>
+    <!-- ホーム画面に追加せず、とりあえずブラウザで見たい人用のボタン -->
+    <a href="https://script.google.com/macros/s/あなたのGASのID/exec" 
+       style="display: inline-block; padding: 12px 24px; background: #007BFF; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold;">
+       そのままブラウザで開く
+    </a>
+  </div>
+
+  <script>
+    // 【重要】ここにあなたのGASのWebアプリURLを入れてください
+    const gasUrl = "https://script.google.com/macros/s/AKfycbytsiUQhfeElwPLPnwiDnh3mwrwQMFZPfsvZfFT1HxDnvSrwU0E78Zq9OpEA4bVkqn8/exec";
+
+    // 「ホーム画面から開かれたか」を自動判定する仕組み
+    const isIosHome = window.navigator.standalone === true;
+    const isAndroidHome = window.matchMedia('(display-mode: standalone)').matches;
+
+    if (isIosHome || isAndroidHome) {
+      // ホーム画面のアイコンから開かれた場合：一瞬でGASへ移動する
+      document.body.innerHTML = "<p style='text-align:center; padding-top:50px; font-weight:bold;'>アプリを起動中...</p>";
+      window.location.replace(gasUrl);
+    }
+  </script>
 </body>
 </html>
